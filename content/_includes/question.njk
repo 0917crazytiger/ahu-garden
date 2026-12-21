@@ -1,0 +1,25 @@
+---
+layout: base.njk
+---
+{% import "blocks.njk" as block %}
+{% set project = collections.works | workBySlug(work) %}
+{% set related = collections.notes | forWork(work) %}
+{% set following = collections.questions | getNextCollectionItem(page) %}
+<article class="narrow detail">
+  <a class="back" href="/questions/">← 全部练习</a>
+  <div class="exercise-head">
+    <div>
+      <div class="eyebrow">{% if example %}示例{% endif %}练习 · {{ project.data.title | escape }}</div>
+      <h1>{{ title | escape }}</h1>
+      <p>{{ description | escape }}</p>
+    </div>
+    {% if project.data.cover %}<img alt="" src="{{ project.url }}{{ project.data.cover | escape }}">{% endif %}
+  </div>
+  <div class="prose">{{ content | safe }}</div>
+  <nav class="lesson-nav" aria-label="练习导航">
+    <a href="{{ project.url }}">← 回到作品《{{ project.data.title | escape }}》</a>
+    {% if following %}<a href="{{ following.url }}">下一题 →</a>
+    {% else %}<a href="/questions/">完成，回到练习页 →</a>{% endif %}
+  </nav>
+  {% if related.length %}<section class="related"><h2>延伸阅读</h2>{{ block.notes(related) }}</section>{% endif %}
+</article>

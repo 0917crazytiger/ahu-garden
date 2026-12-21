@@ -1,0 +1,47 @@
+{% macro works(items) %}
+<div class="gallery">
+  {% for item in items %}<a class="work" href="{{ item.url }}">
+    <div class="cover"><img alt="" src="{% if item.data.cover %}{{ item.url }}{{ item.data.cover | escape }}{% else %}/assets/garden.svg{% endif %}"></div>
+    <div class="worklabel"><h3>{{ item.data.title | escape }}</h3><span aria-hidden="true">↗</span></div>
+    <p>{{ item.data.description | escape }}</p>
+  </a>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro notes(items) %}
+<div class="rows">
+{% for item in items %}<a class="note" href="{{ item.url }}"><span><small>{{ item.data.section | escape }}</small>{{ item.data.title | escape }}</span><time datetime="{{ item.date | ymd }}">{{ item.date | ymd }}</time></a>
+{% endfor %}</div>
+{% endmacro %}
+
+{% macro exercises(items) %}
+  {% if items.length %}
+  <section class="related">
+    <h2>动手练习</h2>
+    {{ notes(items) }}
+  </section>
+  {% endif %}
+{% endmacro %}
+
+{% macro dates(created, published, updated) %}
+  <div class="meta">
+    {% if created and (created | ymd) != (published | ymd) %}<span>创建 <time datetime="{{ created | ymd }}">{{ created | ymd }}</time></span>{% endif %}
+    <span>首发 <time datetime="{{ published | ymd }}">{{ published | ymd }}</time></span>
+    {% if updated %}<span>更新 <time datetime="{{ updated | ymd }}">{{ updated | ymd }}</time></span>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro channels(bilibili, wechat, bilibiliDate, wechatDate) %}
+  {% if bilibili or wechat %}<div class="buttons channels">
+    {% if bilibili %}<a class="plain" href="{{ bilibili | escape }}" target="_blank" rel="noopener noreferrer">B 站视频{% if bilibiliDate %} · {{ bilibiliDate | ymd }}{% endif %} ↗</a>{% endif %}
+    {% if wechat %}<a class="plain" href="{{ wechat | escape }}" target="_blank" rel="noopener noreferrer">公众号图文{% if wechatDate %} · {{ wechatDate | ymd }}{% endif %} ↗</a>{% endif %}
+  </div>{% endif %}
+{% endmacro %}
+
+{% macro links(items) %}
+<div class="rows">
+{% for item in items %}<a class="link" href="{{ item.data.link | escape }}" target="_blank" rel="noopener noreferrer">
+  <strong>{{ item.data.title | escape }}</strong><span>{{ item.data.description | escape }}</span><i aria-hidden="true">↗</i>
+</a>{% endfor %}
+</div>
+{% endmacro %}

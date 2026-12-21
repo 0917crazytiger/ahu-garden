@@ -1,0 +1,13 @@
+{
+  "name": "Ahu",
+  "title": "Ahu 的数字花园",
+  "intro": "这里收着我的小作品、图文教程和随笔。挑一件喜欢的作品，跟着做一遍，再试试配套的小练习。",
+  "navigation": [
+    { "label": "首页", "path": "/" },
+    { "label": "作品", "path": "/works/" },
+    { "label": "文章", "path": "/notes/" },
+    { "label": "练习", "path": "/questions/" },
+    { "label": "收藏", "path": "/links/" },
+    { "label": "关于", "path": "/about/" }
+  ]
+}

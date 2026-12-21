@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+{% import "blocks.njk" as block %}
+<article class="narrow detail">
+  <a class="back" href="/works/">← 全部作品</a>
+  <h1>{{ title | escape }}</h1>
+  {{ block.dates(created, page.date, updated) }}
+  {% if cover %}<img class="large-cover" src="{{ page.url }}{{ cover | escape }}" alt="{{ title | escape }}">{% endif %}
+  {% if widget == 'timer' %}
+    <div class="timer"><time id="clock">15:00</time><button id="start" class="button">开始</button><button id="reset" class="plain">重置</button><span role="status" id="status"></span></div>
+  {% elif widget == 'palette' %}
+    <div class="palette">{% for color in colors %}<button type="button" data-color="{{ color }}" aria-label="复制 {{ color }}"><i style="background-color:{{ color }}"></i>{{ color }}</button>{% endfor %}</div>
+    <p role="status" id="status">点击色块复制色值</p>
+  {% endif %}
+  {% if demo or repo %}<div class="buttons">
+    {% if demo %}<a class="button" href="{{ demo | escape }}" target="_blank" rel="noopener">在线体验 ↗</a>{% endif %}
+    {% if repo %}<a class="plain" href="{{ repo | escape }}" target="_blank" rel="noopener">查看源码 ↗</a>{% endif %}
+  </div>{% endif %}
+  {{ block.channels(bilibili, wechat, bilibiliDate, wechatDate) }}
+  {% set related = collections.notes | forWork(page.fileSlug) %}
+  {% if related.length %}<section class="related">
+    <h2>相关文章</h2>
+    {{ block.notes(related) }}
+  </section>{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+  {{ block.exercises(collections.questions | forWork(page.fileSlug)) }}
+</article>

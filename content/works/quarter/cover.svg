@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 322">
+<defs>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path fill="none" stroke="#f7fcff" stroke-opacity=".3" stroke-width="1.5" d="M0 25V0h25"/></pattern>
+<path id="tick" stroke-width="5" stroke="#375675" stroke-linecap="round" d="M300 95v9"/>
+</defs>
+<path fill="#c9dfe8" d="M0 0h600v322H0z"/>
+<rect width="600" height="322" fill="url(#grid)"/>
+<ellipse cx="307" cy="269" rx="122" ry="10" fill="#9dbbc8"/>
+<g fill="none" stroke="#2f4964" stroke-width="12" stroke-linecap="round">
+<path d="m250 231-17 33m117-33 17 33M300 67V47m-69 27 24 29m114-29-24 29"/>
+<path d="M278 47h44" stroke-width="13"/>
+</g>
+<g fill="#547fa3" stroke="#355270" stroke-width="4">
+<path d="M191 109A47 47 0 0 1 268 55Z"/>
+<path d="M409 109A47 47 0 0 0 332 55Z"/>
+<circle cx="300" cy="166" r="99"/>
+<circle cx="300" cy="166" r="84" fill="#fff9e5"/></g>
+<path d="M300 166v-81a81 81 0 0 1 81 81z" fill="#f6bf65"/>
+<use href="#tick"/><use href="#tick" transform="rotate(30 300 166)"/><use href="#tick" transform="rotate(60 300 166)"/><use href="#tick" transform="rotate(90 300 166)"/><use href="#tick" transform="rotate(120 300 166)"/><use href="#tick" transform="rotate(150 300 166)"/><use href="#tick" transform="rotate(180 300 166)"/><use href="#tick" transform="rotate(210 300 166)"/><use href="#tick" transform="rotate(240 300 166)"/><use href="#tick" transform="rotate(270 300 166)"/><use href="#tick" transform="rotate(300 300 166)"/><use href="#tick" transform="rotate(330 300 166)"/>
+<path d="M300 110v56h48" stroke="#263f54" stroke-width="9" stroke-linejoin="round" fill="none" stroke-linecap="round"/>
+<circle cx="300" cy="166" r="10" fill="#e9873f"/>
+<path d="m164 93-27-11m36-8-18-23m12 61-29 4m298-23 27-11m-36-8 18-23m-12 61 29 4" stroke="#416785" stroke-width="5" stroke-linecap="round"/>
+<path d="M144 172q3 20 20 22-18 4-20 22-3-19-20-22 18-3 20-22m294-4q3 13 14 15-11 2-14 16-3-14-13-16 10-3 13-15" fill="#fffdef"/>
+<rect width="600" height="322" filter="url(#paper)" opacity=".14"/>
+</svg>

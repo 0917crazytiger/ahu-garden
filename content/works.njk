@@ -1,0 +1,7 @@
+---
+layout: base.njk
+title: 作品
+---
+{% import "blocks.njk" as block %}
+<div class="section-title"><h1>作品</h1><p>从一件作品出发，看看成品、做法和后来写下的随笔。</p></div>
+{{ block.works(collections.works) }}

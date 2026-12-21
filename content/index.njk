@@ -1,0 +1,25 @@
+---
+layout: base.njk
+---
+{% import "blocks.njk" as block %}
+<section class="hero">
+  <div class="intro">
+    <h1>你好，我是 <em>{{ garden.name | escape }}<svg aria-hidden="true" viewBox="0 0 132 13" preserveAspectRatio="none"><path d="M2 10Q58 -2 129 7M26 11Q83 5 115 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></em></h1>
+    <p>{{ garden.intro | escape }}</p>
+    <div class="intro-links"><a href="/works/">看看作品 <span aria-hidden="true">→</span></a>
+    <a href="/questions/">动手练习 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <img class="landscape" alt="向阳的山坡上，树木与野花环绕着一间小屋" src="/assets/garden.svg">
+</section>
+<section class="shelf">
+  <div class="heading"><h2>精选作品</h2><a href="/works/">全部作品 <span aria-hidden="true">→</span></a></div>
+  {{ block.works(collections.works | selected | firstN(3)) }}
+</section>
+<div class="columns">
+  <section><div class="heading"><h2>图文与随笔</h2><a href="/notes/">全部文章 <span aria-hidden="true">→</span></a></div>
+    {{ block.notes(collections.notes | firstN(4)) }}
+  </section>
+  <section><div class="heading"><h2>收藏夹</h2><a href="/links/">全部收藏 <span aria-hidden="true">→</span></a></div>
+    {{ block.links(collections.links | firstN(4)) }}
+  </section>
+</div>

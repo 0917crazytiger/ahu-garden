@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title | escape }} · {% endif %}{{ garden.title | escape }}</title>
+  <meta name="description" content="{{ (description or garden.intro) | escape }}">
+  <link rel="stylesheet" href="/assets/garden.css">
+  <link rel="icon" href="/assets/leaf.svg">
+  <script src="/assets/garden.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top wrap">
+  <a class="brand" href="/"><img src="/assets/leaf.svg" alt="" width="36" height="36">{{ garden.name | escape }} 的花园</a>
+  <nav aria-label="主导航">{% for item in garden.navigation %}
+    <a href="{{ item.path }}"{% if page.url == item.path or (item.path != '/' and page.url.startsWith(item.path)) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  {% endfor %}</nav>
+  <div class="actions">
+    <button type="button" aria-label="搜索花园" title="搜索花园（/）" data-search><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></svg></button>
+  </div>
+</header>
+<main class="wrap" id="main">{{ content | safe }}</main>
+<footer class="wrap"><span>© {{ garden.name | escape }} 的数字花园</span><a href="#main">回到顶部 ↑</a></footer>
+<dialog id="search" aria-label="搜索花园">
+  <form method="dialog"><input type="search" autocomplete="off" placeholder="搜索作品、文章、练习和收藏" aria-label="搜索内容"><button aria-label="关闭搜索" value="cancel">×</button></form>
+  <div class="results">
+    {% for item in collections.updates %}<a href="{{ item.url }}" data-words="{{ item.data.description | escape }}"><span>{{ item.data.section }}</span>{{ item.data.title | escape }}</a>{% endfor %}
+    {% for item in collections.links %}<a href="{{ item.data.link | escape }}" data-words="{{ item.data.description | escape }}"><span>收藏</span>{{ item.data.title | escape }} ↗</a>{% endfor %}
+    <p hidden>没有找到，试试别的关键词。</p>
+  </div>
+</dialog>
+</body>
+</html>

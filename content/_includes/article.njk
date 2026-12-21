@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+{% import "blocks.njk" as block %}
+<article class="narrow detail">
+  {% if section %}<a class="back" href="/notes/">← 全部文章</a>{% endif %}
+  <h1>{{ title | escape }}</h1>
+  {% if section %}{{ block.dates(created, page.date, updated) }}{% endif %}
+  {% if work %}
+    {% set project = collections.works | workBySlug(work) %}
+    <a class="parent-work" href="{{ project.url }}">{{ section | escape }} · 查看作品《{{ project.data.title | escape }}》 →</a>
+  {% endif %}
+  {{ block.channels(bilibili, wechat, bilibiliDate, wechatDate) }}
+  <div class="prose">{{ content | safe }}</div>
+  {% if work %}
+    {{ block.exercises(collections.questions | forWork(work)) }}
+    <a class="return-link" href="{{ project.url }}">← 回到作品《{{ project.data.title | escape }}》</a>
+  {% endif %}
+</article>
