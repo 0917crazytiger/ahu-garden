@@ -59,8 +59,9 @@ export default function(config) {
   config.amendLibrary("md", gardenLinks);
   config.addPlugin(EleventyHtmlBasePlugin, { baseHref: site.pathname });
   config.addPassthroughCopy("assets");
-  config.addPassthroughCopy("content/works/**/*.{png,jpg,jpeg,webp,svg,avif,gif}");
-  config.addPassthroughCopy("content/notes/**/*.{png,jpg,jpeg,webp,svg,avif,gif}");
+  for (const section of ["works", "notes", "questions"]) {
+    config.addPassthroughCopy(`content/${section}/**/*.{png,jpg,jpeg,webp,svg,avif,gif}`);
+  }
   config.addFilter("ymd", day);
   config.addFilter("forWork", (items, slug) => items.filter(item => item.data.work === slug));
   config.addFilter("workBySlug", (items, slug) => items.find(item => item.fileSlug === slug));
